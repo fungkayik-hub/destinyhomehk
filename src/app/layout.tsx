@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     type: "website",
     title: "馮命居 | 香港紫微斗數 | Sunny 師傅",
     description: siteConfig.description,
-    images: [{ url: siteConfig.heroImage, width: 1200, height: 630, alt: "Master Sunny" }],
+    images: [{ url: siteConfig.heroImage, width: 864, height: 1152, alt: "Master Sunny" }],
   },
   twitter: {
     card: "summary_large_image",
