@@ -4,6 +4,10 @@ import {
   getHongKongDateParts,
 } from "@/lib/hong-kong-time";
 import { officerCopy } from "./copy";
+import {
+  toHongKongTraditional,
+  toHongKongTraditionalList,
+} from "./traditional";
 import type { DailyAlmanac } from "./types";
 import { zodiacHintsForDay } from "./zodiac";
 import { applyDailyOverride } from "@/lib/daily-overrides";
@@ -41,18 +45,24 @@ export function computeDailyAlmanac(dateInput?: string): DailyAlmanac {
   const solar = Solar.fromYmd(y, m, day);
   const lunar = solar.getLunar();
 
-  const dayOfficer = lunar.getZhiXing();
+  // lunar-typescript 輸出簡體，所有顯示文字先轉香港繁體
+  const dayOfficer = toHongKongTraditional(lunar.getZhiXing());
   const copy = officerCopy(dayOfficer);
 
-  const yi = lunar.getDayYi().slice(0, 8);
+  const yi = toHongKongTraditionalList(lunar.getDayYi().slice(0, 8));
   const jiRaw = filterJi(lunar.getDayJi());
-  const ji = jiRaw.length > 0 ? jiRaw.slice(0, 6) : ["大事宜謹慎，以曆法「無」忌為參考"];
+  const ji =
+    jiRaw.length > 0
+      ? toHongKongTraditionalList(jiRaw.slice(0, 6))
+      : ["大事宜謹慎，以曆法「無」忌為參考"];
 
-  const luckyStars = lunar.getDayJiShen().slice(0, 6);
-  const unluckyStars = lunar.getDayXiongSha().slice(0, 4);
+  const luckyStars = toHongKongTraditionalList(lunar.getDayJiShen().slice(0, 6));
+  const unluckyStars = toHongKongTraditionalList(
+    lunar.getDayXiongSha().slice(0, 4),
+  );
 
-  const lunarMonth = lunar.getMonthInChinese();
-  const lunarDay = lunar.getDayInChinese();
+  const lunarMonth = toHongKongTraditional(lunar.getMonthInChinese());
+  const lunarDay = toHongKongTraditional(lunar.getDayInChinese());
 
   let lunarLabel = `農曆${lunarMonth}月${lunarDay}`;
   if (lunar.getMonth() < 0) {
@@ -73,15 +83,15 @@ export function computeDailyAlmanac(dateInput?: string): DailyAlmanac {
       solarLabel: formatSolar(parts),
       weekday,
       ganzhi: {
-        year: lunar.getYearInGanZhiExact(),
-        month: lunar.getMonthInGanZhiExact(),
-        day: lunar.getDayInGanZhiExact(),
+        year: toHongKongTraditional(lunar.getYearInGanZhiExact()),
+        month: toHongKongTraditional(lunar.getMonthInGanZhiExact()),
+        day: toHongKongTraditional(lunar.getDayInGanZhiExact()),
       },
       lunarLabel: `${lunarLabel} · ${dayOfficer}日`,
       dayOfficer,
       dayOfficerFull: `${dayOfficer}日`,
-      tianShen: lunar.getDayTianShen(),
-      tianShenLuck: lunar.getDayTianShenLuck(),
+      tianShen: toHongKongTraditional(lunar.getDayTianShen()),
+      tianShenLuck: toHongKongTraditional(lunar.getDayTianShenLuck()),
       headline: copy.headline,
       specialTip: copy.special,
       masterTip: copy.tip,
@@ -93,8 +103,8 @@ export function computeDailyAlmanac(dateInput?: string): DailyAlmanac {
       zodiacs: zodiacHintsForDay(lunar.getDayZhiExact()),
       closing: copy.closing,
       quote: copy.quote,
-      chong: lunar.getDayChongDesc(),
-      sha: `煞${lunar.getDaySha()}`,
+      chong: toHongKongTraditional(lunar.getDayChongDesc()),
+      sha: `煞${toHongKongTraditional(lunar.getDaySha())}`,
     },
     formatHongKongDateISO(parts),
   );
