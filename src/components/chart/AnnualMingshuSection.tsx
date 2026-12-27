@@ -88,6 +88,7 @@ export default function AnnualMingshuSection({
           bullets: copy.tierStandardBullets,
           unlock: copy.unlockStandard,
           unlockedLabel: copy.alreadyUnlockedStandard,
+          highlighted: true,
         },
         {
           tier: "full" as const,
@@ -96,7 +97,6 @@ export default function AnnualMingshuSection({
           bullets: copy.tierFullBullets,
           unlock: copy.unlockFull,
           unlockedLabel: copy.alreadyUnlockedFull,
-          highlighted: true,
         },
       ] as const,
     [copy],
@@ -281,6 +281,11 @@ export default function AnnualMingshuSection({
           </p>
         )}
 
+        <p className="text-sm text-destiny-purple bg-white/70 border border-destiny-gold/30 rounded-lg px-3 py-2 mb-4">
+          {locale === "en"
+            ? `Your chart: life palace in ${chart.mingPalaceBranch}, ${chart.fiveElement}. Which months this year are your turning points — the detailed report breaks it down month by month.`
+            : `你命宮坐${chart.mingPalaceBranch}、${chart.fiveElement}。今年邊幾個月係你嘅轉捩點、邊幾個月要守 — 流年詳批逐月拆俾你，免費贈言只講到方向。`}
+        </p>
         <div className="grid sm:grid-cols-2 gap-4">
           {tierCards.map((card) => (
             <TierCard
@@ -289,6 +294,7 @@ export default function AnnualMingshuSection({
               price={card.price}
               bullets={card.bullets}
               highlighted={"highlighted" in card && card.highlighted}
+              recommendedLabel={copy.recommendedBadge}
               unlocked={access[card.tier]}
               unlockedLabel={card.unlockedLabel}
               loading={loading === card.tier}
@@ -299,6 +305,27 @@ export default function AnnualMingshuSection({
               whatsappFallback={copy.whatsappFallback}
             />
           ))}
+        </div>
+        <div className="mt-4 bg-white/70 border border-destiny-purple/10 rounded-lg px-3 py-3">
+          <p className="text-sm font-bold text-destiny-purple mb-2">{copy.compareTitle}</p>
+          <table className="w-full text-sm text-destiny-purple/80">
+            <thead>
+              <tr className="text-left">
+                <th className="py-1 font-medium" />
+                <th className="py-1 font-medium">{copy.tierStandardTitle} {copy.tierStandardPrice}</th>
+                <th className="py-1 font-medium">{copy.tierFullTitle} {copy.tierFullPrice}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {copy.compareRows.map((row) => (
+                <tr key={row[0]} className="border-t border-destiny-purple/8">
+                  <td className="py-1.5 pr-2">{row[0]}</td>
+                  <td className="py-1.5">{row[1]}</td>
+                  <td className="py-1.5">{row[2]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
         <MingshuComplianceNotes locale={locale} variant="checkout" />
         <p className="text-xs text-destiny-purple/40 mt-2 text-center">
@@ -323,6 +350,7 @@ function TierCard({
   stripeEnabled,
   whatsappFallback,
   highlighted,
+  recommendedLabel,
 }: {
   title: string;
   price: string;
@@ -336,6 +364,7 @@ function TierCard({
   stripeEnabled: boolean;
   whatsappFallback: string;
   highlighted?: boolean;
+  recommendedLabel?: string;
 }) {
   return (
     <div
@@ -345,6 +374,9 @@ function TierCard({
           : "border-destiny-purple/12 bg-white/80"
       }`}
     >
+      {highlighted && recommendedLabel && (
+        <span className="self-start text-xs font-medium bg-destiny-red text-white px-2 py-0.5 rounded mb-2">{recommendedLabel}</span>
+      )}
       <div className="flex items-baseline justify-between gap-2 mb-2">
         <h3 className="font-display font-bold text-destiny-purple">{title}</h3>
         <span className="text-lg font-bold text-destiny-red tabular-nums">{price}</span>

@@ -10,6 +10,7 @@ import { chatComplete, hasAiConfigured } from "./ai-provider";
 import { formatDecadalBlock, findDecadalAtAge, nominalAge } from "@/lib/ziwei/chart-decadal";
 import type { PalaceReportTier } from "@/lib/palace-report/config";
 import type { ZiWeiChart } from "@/lib/ziwei/types";
+import { forecastYear } from "@/lib/forecast-year";
 
 /** Includes legacy brief regeneration for old purchases only. */
 export type AnnualGenerationTier = PalaceReportTier | "legacyBrief";
@@ -21,9 +22,7 @@ const FULL_MAX = 9000;
 const LEGACY_BRIEF_MIN = 350;
 const LEGACY_BRIEF_MAX = 900;
 
-function forecastYear(): number {
-  return new Date().getFullYear();
-}
+
 
 function tierInstructions(tier: AnnualGenerationTier, year: number): string {
   if (tier === "legacyBrief") {
