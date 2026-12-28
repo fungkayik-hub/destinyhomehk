@@ -94,7 +94,7 @@ export function computeDailyAlmanac(dateInput?: string): DailyAlmanac {
       tianShenLuck: toHongKongTraditional(lunar.getDayTianShenLuck()),
       headline: copy.headline,
       specialTip: copy.special,
-      masterTip: copy.tip,
+      masterTip: `${copy.tip} 今日曆表宜${yi.slice(0, 3).join("、")}，忌${ji.slice(0, 3).join("、")}。`,
       luckyStars,
       unluckyStars,
       starNote,
