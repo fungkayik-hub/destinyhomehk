@@ -5,15 +5,23 @@ import {
 import { formatPriceHkd } from "@/lib/stripe/plans";
 
 const { standard, full } = PALACE_REPORT_PRODUCTS;
-const forecastYear = () => new Date().getFullYear();
+import { forecastYear } from "@/lib/forecast-year";
 
 /** 對外文案 — 網上小師傅流年命書（付費；同免費「小徒弟贈言」分開） */
 export const palaceReportCopy = {
   badge: "Destiny Home · 網上小師傅命書",
   shortBadge: "網上小師傅命書",
   sectionTitle: `${forecastYear()} 流年命書`,
-  sectionSubtitle: "按你命盤整理今年流年 — 揀流年詳批或全批",
+  sectionSubtitle: "免費贈言講方向，流年詳批逐月拆俾你知邊幾個月最關鍵",
   sectionHint: "付款後即時整理，可於本頁查看完整內容。",
+  recommendedBadge: "推介先睇呢份",
+  compareTitle: "128 同 688 有咩分別？",
+  compareRows: [
+    ["今年逐月點行（十二流月）", "✓", "✓"],
+    ["邊幾個月宜攻／宜守", "✓", "✓"],
+    ["一生格局、幾多歲發力", "—", "✓"],
+    ["十年大運、而家行緊邊段", "—", "✓"],
+  ],
   previewHint: "解鎖後可睇完整命書。",
   lockedPreview: "流年命書已鎖定 · 付款後即時整理",
   analysisDisclaimer:
@@ -26,14 +34,14 @@ export const palaceReportCopy = {
     "完整流年分析",
     "十二個月流月（每月主題、宜、忌）",
     "3–5 條實用化解行動（行為／時機／溝通）",
-    "不含獨立風水佈局章節",
+    "邊幾個月宜攻、邊幾個月宜守，逐月講明",
   ],
   tierFullTitle: "全批",
   tierFullPrice: formatPriceHkd(full.priceCents),
   tierFullBullets: [
-    "一生大運：命盤格局、一生宜忌主軸",
-    "十年大運：各段大限註解，標示而家行緊邊段",
-    "流年命運：當年總述＋十二個月流月（每月主題、宜、忌）",
+    "你幾多歲先係發力期：一生格局同宜忌主軸",
+    "而家行緊邊段運：十年大運逐段拆，標明現段",
+    "包埋流年詳批全部內容：當年總述＋十二流月",
     "含 3–5 條實用化解行動；想師傅親批可 WhatsApp 預約（另計）",
   ],
   unlockStandard: `購買流年詳批 · ${formatPriceHkd(standard.priceCents)}`,
@@ -53,6 +61,14 @@ export const palaceReportCopyEn = {
   sectionTitle: `${forecastYear()} annual forecast`,
   sectionSubtitle: "Chart-based liu nian — detailed or full tier",
   sectionHint: "Generated after payment on this page.",
+  recommendedBadge: "Start here",
+  compareTitle: "128 vs 688 — what differs?",
+  compareRows: [
+    ["This year month by month", "✓", "✓"],
+    ["Which months to push / hold", "✓", "✓"],
+    ["Lifetime pattern & peak years", "—", "✓"],
+    ["Decadal luck & current period", "—", "✓"],
+  ],
   previewHint: "Unlock for the full report.",
   lockedPreview: "Annual report locked · generated after payment",
   analysisDisclaimer:
@@ -65,7 +81,7 @@ export const palaceReportCopyEn = {
     "Full annual write-up",
     "12 months (theme, do, don't)",
     "3–5 practical action steps",
-    "No dedicated feng shui layout chapter",
+    "Which months to push, which to hold — month by month",
   ],
   tierFullTitle: "Full",
   tierFullPrice: formatPriceHkd(full.priceCents),

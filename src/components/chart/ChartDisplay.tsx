@@ -131,6 +131,16 @@ export default function ChartDisplay({
         />
       </div>
 
+          <Suspense fallback={null}>
+            <AnnualMingshuSection
+              chart={chart}
+              initialAccess={annualAccess}
+              initialReports={annualReports}
+              layout={CHART_LAYOUT}
+              locale={locale}
+            />
+          </Suspense>
+
       <section id="palaces">
         <div className="mb-4">
           <h2 className="font-display text-lg font-bold text-destiny-purple mb-1">
@@ -151,16 +161,6 @@ export default function ChartDisplay({
             focusPalace={focusPalace}
             locale={locale}
           />
-
-          <Suspense fallback={null}>
-            <AnnualMingshuSection
-              chart={chart}
-              initialAccess={annualAccess}
-              initialReports={annualReports}
-              layout={CHART_LAYOUT}
-              locale={locale}
-            />
-          </Suspense>
 
           {focusAnalysis && (
             <ChartPalaceAnalysis

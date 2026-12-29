@@ -1,10 +1,10 @@
 /** 免費「小徒弟贈言」每宮字數 — 付費網上小師傅命書唔用呢套 */
 
-export const FREE_PALACE_COPY_MIN = 80;
-export const FREE_PALACE_COPY_MAX = 150;
+export const FREE_PALACE_COPY_MIN = 40;
+export const FREE_PALACE_COPY_MAX = 60;
 
 /** 低於此字數視為太薄，改用 fallback */
-export const FREE_PALACE_COPY_HARD_MIN = 55;
+export const FREE_PALACE_COPY_HARD_MIN = 28;
 
 export const FREE_PALACE_LENGTH_HINT = `${FREE_PALACE_COPY_MIN}–${FREE_PALACE_COPY_MAX} 字`;
 
