@@ -140,5 +140,8 @@ export function toHongKongTraditional(text: string): string {
 }
 
 export function toHongKongTraditionalList(items: string[]): string[] {
-  return items.map(toHongKongTraditional);
+  // lunar-typescript 有少量未翻譯內部 key（例如 sn.daTui），唔可以顯示俾用戶
+  return items
+    .filter((x) => x && !/^[a-z]+\./.test(x))
+    .map(toHongKongTraditional);
 }

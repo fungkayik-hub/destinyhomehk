@@ -13,8 +13,16 @@ interface Props {
   showBreadcrumb?: boolean;
 }
 
+function shiftDate(iso: string, days: number): string {
+  const d = new Date(`${iso}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
 export default function DailyPageContent({ data, faq, showBreadcrumb = false }: Props) {
   const override = getDailyOverride(data.date);
+  const prevDate = shiftDate(data.date, -1);
+  const nextDate = shiftDate(data.date, 1);
 
   return (
     <div className="py-10 px-4">
@@ -75,6 +83,10 @@ export default function DailyPageContent({ data, faq, showBreadcrumb = false }: 
           <Link href="/academy/geju" className="text-destiny-gold hover:underline">
             紫微格局
           </Link>
+          <span className="text-destiny-purple/30">·</span>
+          <Link href="/liunian/2027" className="text-destiny-gold hover:underline">
+            2027 流年運程
+          </Link>
           {override?.articleUrl && (
             <>
               <span className="text-destiny-purple/30">·</span>
@@ -93,6 +105,18 @@ export default function DailyPageContent({ data, faq, showBreadcrumb = false }: 
           )}
         </div>
       </div>
+
+      <nav className="max-w-3xl mx-auto mt-8 flex justify-between text-sm" aria-label="流日日期導航">
+        <Link href={`/daily/${prevDate}`} className="text-destiny-gold hover:underline">
+          ← 上一日流日
+        </Link>
+        <Link href="/daily" className="text-destiny-gold hover:underline">
+          今日流日
+        </Link>
+        <Link href={`/daily/${nextDate}`} className="text-destiny-gold hover:underline">
+          明日流日 →
+        </Link>
+      </nav>
 
       <div className="max-w-3xl mx-auto mt-10">
         <FaqSection items={faq} />

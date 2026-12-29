@@ -1,5 +1,9 @@
 import { Solar } from "lunar-typescript";
 import { computeDailyAlmanac } from "@/lib/daily-almanac/compute";
+import {
+  toHongKongTraditional,
+  toHongKongTraditionalList,
+} from "@/lib/daily-almanac/traditional";
 import { getWeddingCeremony } from "./event-types";
 import { eachDayInRange, MAX_RESULTS } from "./date-range";
 import { scoreWeddingDay } from "./score-day";
@@ -54,13 +58,13 @@ export function computeWeddingDates(input: WeddingDatePickerInput): WeddingDateP
       dayOfficer: almanac.dayOfficer,
       score: result.score,
       rating: result.rating,
-      yi: yi.slice(0, 8),
-      ji,
+      yi: toHongKongTraditionalList(yi.slice(0, 8)),
+      ji: toHongKongTraditionalList(ji),
       luckyStars: [],
-      unluckyStars,
+      unluckyStars: toHongKongTraditionalList(unluckyStars),
       chong: almanac.chong,
-      notes: result.notes,
-      warnings: result.warnings,
+      notes: result.notes.map(toHongKongTraditional),
+      warnings: result.warnings.map(toHongKongTraditional),
     });
   }
 

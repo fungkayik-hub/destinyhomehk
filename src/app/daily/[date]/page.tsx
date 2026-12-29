@@ -27,7 +27,7 @@ export async function generateMetadata({
   const data = await getDailyAlmanacForPage(date);
   return buildPageMetadata({
     title: `${data.solarLabel} 流日宜忌 — 黃曆吉凶`,
-    description: `${data.solarLabel} ${data.lunarLabel}。宜：${data.yi.slice(0, 4).join("、")}。${data.headline.replace(/【|】/g, "")}`,
+    description: `${data.solarLabel} ${data.lunarLabel}黃曆宜忌。宜：${data.yi.slice(0, 4).join("、")}；忌：${data.ji.slice(0, 3).join("、")}。${data.headline.replace(/【|】/g, "")} Sunny 師傅點撥。`,
     path: `/daily/${date}`,
     image: `${getSiteUrl()}/api/og/daily?date=${date}`,
     keywords: ["流日", "黃曆", data.ganzhi.day, "宜忌", "每日運程"],

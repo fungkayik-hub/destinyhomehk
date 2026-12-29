@@ -11,9 +11,9 @@ import { getSiteUrl } from "@/lib/site-url";
 import { siteImages } from "@/lib/site-images";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "今日流日吉凶 — 黃曆宜忌",
+  title: "今日黃曆宜忌查詢 — 流日吉凶每日更新",
   description:
-    "今日流日吉凶：農曆干支、建除十二神、宜忌、吉神凶煞、生肖提示。香港紫微 Sunny 師傅解讀，每日更新。",
+    "免費查今日黃曆宜忌：農曆干支、建除十二神、吉神凶煞、沖煞同生肖提示。香港紫微 Sunny 師傅每日點撥，香港時間 00:01 更新。",
   path: "/daily",
   image: `${getSiteUrl()}/api/og/daily`,
   keywords: ["每日運程", "黃曆", "流日", "宜忌", "農曆", "建除", "每日吉凶"],
@@ -21,9 +21,9 @@ export const metadata: Metadata = buildPageMetadata({
 
 export const dynamic = "force-dynamic";
 
-const DAILY_TITLE = "今日流日吉凶 — 黃曆宜忌 | 馮命居";
+const DAILY_TITLE = "今日黃曆宜忌查詢 — 流日吉凶每日更新 | 馮命居";
 const DAILY_DESCRIPTION =
-  "今日流日吉凶：農曆干支、建除十二神、宜忌、吉神凶煞、生肖提示。香港紫微 Sunny 師傅解讀，每日更新。";
+  "免費查今日黃曆宜忌：農曆干支、建除十二神、吉神凶煞、沖煞同生肖提示。香港紫微 Sunny 師傅每日點撥，香港時間 00:01 更新。";
 
 export default function DailyPage({
   searchParams,
